@@ -30,6 +30,9 @@ Set `MIN_POW_DIFFICULTY` to require a minimum NIP-13 proof of work difficulty
 (leading zero bits of the event id) for published events. The default is `0`
 (disabled).
 
+The NIP-11 document is filled from `RELAY_NAME`, `RELAY_DESCRIPTION`,
+`RELAY_PUBKEY`, `RELAY_CONTACT` and `RELAY_ICON`.
+
 ## Installation
 
 ```bash

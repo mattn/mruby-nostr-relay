@@ -409,15 +409,19 @@ def build_handshake_response(accept_key)
   "\r\n"
 end
 
+# NIP-11 fields from the environment; unset or empty ones are left out.
+RELAY_IDENTITY = { "pubkey" => ENV['RELAY_PUBKEY'], "contact" => ENV['RELAY_CONTACT'], "icon" => ENV['RELAY_ICON'] }
+  .reject { |_, v| v.to_s.empty? }
+
 RELAY_INFO = {
-  "name" => "mruby-nostr-relay",
-  "description" => "A Nostr relay written in mruby",
+  "name" => ENV['RELAY_NAME'].to_s.empty? ? "mruby-nostr-relay" : ENV['RELAY_NAME'],
+  "description" => ENV['RELAY_DESCRIPTION'].to_s.empty? ? "A Nostr relay written in mruby" : ENV['RELAY_DESCRIPTION'],
   "supported_nips" => [1, 4, 9, 11, 13, 17, 26, 40, 42, 45, 50, 59, 66, 70, 78],
   "relay_countries" => (ENV['RELAY_COUNTRIES'] || "JP").split(',').map(&:strip).reject(&:empty?),
   "software" => "mruby-nostr-relay",
   "version" => "0.1.0",
   "limitation" => { "min_pow_difficulty" => MIN_POW_DIFFICULTY }
-}.to_json
+}.merge(RELAY_IDENTITY).to_json
 
 CONTENT_TYPES = {
   "html" => "text/html",
